@@ -187,6 +187,18 @@
     .hero p { font-size: clamp(1.05rem, 1.6vw, 1.22rem); margin: 24px 0 38px; max-width: 470px; text-shadow: 0 1px 14px rgba(0, 0, 0, .3); }
     .hero-botones { display: flex; flex-wrap: wrap; gap: 14px; }
     .hero .btn-contorno { border: 1px solid rgba(255, 255, 255, .95); background: rgba(255, 255, 255, .04); }
+    /* Aviso de proyecto de práctica (arriba del título) */
+    .aviso-practica {
+      display: inline-flex; align-items: flex-start; gap: 10px;
+      max-width: 520px; margin-bottom: 22px; padding: 10px 16px;
+      font-size: .86rem; line-height: 1.45; font-weight: 500; color: #fff;
+      background: rgba(22, 28, 16, .55); border: 1px solid rgba(214, 230, 184, .45);
+      border-radius: 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .aviso-practica svg {
+      flex: none; width: 18px; height: 18px; margin-top: 1px;
+      fill: none; stroke: #d6e6b8; stroke-width: 2; stroke-linecap: round;
+    }
     .tour { scroll-margin-top: 96px; } /* el botón del hero deja el tour completo a la vista */
     .scroll-indicador { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.6); border-radius: 20px; }
     .scroll-indicador::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; background: #fff; border-radius: 2px; animation: rueda 1.8s infinite; }
@@ -499,6 +511,7 @@
         background: linear-gradient(180deg, rgba(22, 28, 16, .35) 0, rgba(22, 28, 16, 0) 18%, rgba(22, 28, 16, 0) 32%, rgba(22, 28, 16, .62) 55%, rgba(22, 28, 16, .88) 100%);
       }
       .hero p { margin: 18px 0 28px; }
+      .aviso-practica { font-size: .8rem; padding: 9px 13px; margin-bottom: 16px; }
     }
   </style>
 </head>
@@ -586,6 +599,11 @@
 
       <div class="contenedor">
         <div class="hero-contenido">
+          <!-- Aviso: proyecto de práctica, no es un estudio real -->
+          <div class="aviso-practica revelar" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
+            <span>Proyecto ficticio de práctica en desarrollo web. No es un estudio de arquitectura real ni ofrece servicios.</span>
+          </div>
           <span class="etiqueta revelar">Estudio de arquitectura · Argentina</span>
           <h1 class="revelar" style="--d:.1s">Caminá tu casa <em>antes</em> de poner el primer ladrillo.</h1>
           <p class="revelar" style="--d:.2s">Recorré cada ambiente en 360° antes de empezar la obra. Sin sorpresas, sin cambios caros a mitad de camino y llave en mano.</p>
