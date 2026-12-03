@@ -1,0 +1,27 @@
+# Musgo Arquitectura
+
+> Landing page de práctica en desarrollo web de un estudio de arquitectura ficticio en Argentina. No es un estudio real ni ofrece servicios. Creada por Lucas Ledesma Padilla con HTML, CSS y JavaScript.
+
+La página muestra cómo podría presentarse un estudio que diseña casas, las muestra en renders 3D hiperrealistas y recorridos virtuales 360° antes de construirlas, y las construye llave en mano.
+
+## Secciones
+
+- [Inicio](https://lucasledesmapadilla.github.io/Musgo-Arquitectura/#inicio): propuesta principal, "Conocé tu casa antes de poner el primer ladrillo".
+- [Beneficios](https://lucasledesmapadilla.github.io/Musgo-Arquitectura/#beneficios): renders hiperrealistas, recorridos 360° interactivos y construcción llave en mano.
+- [Proyectos de muestra](https://lucasledesmapadilla.github.io/Musgo-Arquitectura/#proyectos): recorrido virtual 360° navegable, galería de renders y videos, y un modelo 3D interactivo hecho con Three.js.
+- [Equipo](https://lucasledesmapadilla.github.io/Musgo-Arquitectura/#team): Lucas Ledesma Padilla y Tomás Ledesma Padilla.
+- [Preguntas frecuentes](https://lucasledesmapadilla.github.io/Musgo-Arquitectura/#preguntas): qué es un recorrido 360°, diferencia entre render y recorrido, qué significa llave en mano.
+- [Contacto](https://lucasledesmapadilla.github.io/Musgo-Arquitectura/#contacto): formulario de demostración; no envía datos.
+
+## Preguntas frecuentes
+
+- ¿Qué es un recorrido virtual 360° de una casa? Una visita interactiva con imágenes panorámicas: se puede mirar en todas direcciones y pasar de un ambiente a otro con flechas, antes de que la casa exista.
+- ¿Qué diferencia hay entre un render 3D y un recorrido 360°? El render es una imagen fija fotorrealista desde un punto de vista; el recorrido permite moverse y mirar libremente por cada ambiente.
+- ¿Qué significa construcción llave en mano? Que un solo equipo se encarga de toda la obra (diseño, dirección, gremios y materiales) y el cliente recibe la casa terminada.
+- ¿Por qué conviene ver la casa en 3D antes de construir? Porque cambiar en la etapa de diseño es rápido y barato; en plena obra es lento y caro.
+- ¿Musgo Arquitectura es un estudio real? No. Es un proyecto ficticio de práctica en desarrollo web.
+
+## Autor
+
+- Lucas Ledesma Padilla: [LinkedIn](https://www.linkedin.com/in/lucasledesmapadilla) · [GitHub](https://github.com/lucasledesmapadilla)
+- Código fuente: https://github.com/lucasledesmapadilla/Musgo-Arquitectura
