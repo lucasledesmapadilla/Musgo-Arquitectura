@@ -418,11 +418,10 @@
     .campo.invalido input[type="text"], .campo.invalido input[type="tel"] { border-color: #c7563f; }
     .formulario .btn { width: 100%; justify-content: center; }
     .aviso { font-size: .82rem; color: var(--texto-suave); text-align: center; margin-top: 14px; }
-    .exito { display: none; text-align: center; padding: 40px 10px; }
-    .exito-icono { width: 76px; height: 76px; border-radius: 50%; background: var(--musgo); color: #fff; display: grid; place-items: center; margin: 0 auto 20px; animation: pop .6s var(--ease); }
-    @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
-    .formulario.enviado form { display: none; }
-    .formulario.enviado .exito { display: block; }
+    /* Botón ya enviado: queda fijo con el tilde y "Formulario enviado" */
+    .formulario .btn.enviado, .formulario .btn.enviado:hover { background: var(--musgo-oscuro); cursor: default; box-shadow: none; }
+    .formulario .btn.enviado svg { animation: pop .5s var(--ease); }
+    @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
     /* =========================================================
        11. FOOTER
@@ -570,7 +569,7 @@
           </li>
           <li><a href="#beneficios">Beneficios</a></li>
           <li><a href="#proyectos">Proyectos 360°</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#team">Nosotros</a></li>
           <li><a href="#testimonios">Testimonios</a></li>
           <li><a href="#contacto" class="btn btn-primario">Pedí tu proyecto</a></li>
         </ul>
@@ -613,7 +612,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/></svg>
               Probar el recorrido 360°
             </a>
-            <!-- Secundario: formulario de contacto (que envía por WhatsApp) -->
+            <!-- Secundario: formulario de contacto -->
             <a href="#contacto" class="btn btn-contorno">
               Quiero mi proyecto
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -821,7 +820,6 @@
             <div class="miembro-bio">
               <p>Desarrolla la plataforma digital del estudio, los recorridos interactivos 360° y los sistemas de seguimiento para que cada cliente controle su proyecto con total claridad.</p>
               <p>Cree en la disciplina, las mañanas despejadas y un buen café antes de arrancar.</p>
-              <p>Fuera de la pantalla, le gusta jugar al golf, entrenar en el gym o cocinar.</p>
             </div>
           </article>
 
@@ -842,7 +840,6 @@
               <p>Acompaña a cada cliente desde la primera reunión hasta la entrega de llaves.</p>
               <p>Lidera el diseño arquitectónico, los planos, los renders 3D y la construcción integral, coordinando gremios, materiales y cada detalle en obra.</p>
               <p>Disfruta las recorridas de obra temprano, los materiales de excelente calidad y ver cómo un plano cobra vida.</p>
-              <p>Fuera del estudio, le gusta jugar al tenis, correr en su simulador de Fórmula 1 o preparar un buen asado.</p>
             </div>
           </article>
         </div>
@@ -892,7 +889,7 @@
         <div class="revelar izq">
           <span class="etiqueta">Contacto</span>
           <h2 class="titulo">Contanos tu idea y empezá a verla en 3D</h2>
-          <p class="bajada">Contanos qué necesitás y escribinos por WhatsApp para coordinar una primera reunión sin cargo.</p>
+          <p class="bajada">Contanos qué necesitás y coordinamos una primera reunión sin cargo.</p>
           <ul class="contacto-lista">
             <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Diseño y 3D en todo el país · Obras en CABA y Prov. de Buenos Aires</li>
             <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Respondemos en menos de 24 h hábiles</li>
@@ -938,28 +935,16 @@
               <p class="error">Elegí al menos un servicio.</p>
             </fieldset>
 
-            <!-- Zona o idea del proyecto (opcional). No pedimos celular:
-                 la consulta llega por WhatsApp, que ya trae el número. -->
+            <!-- Zona o idea del proyecto (opcional) -->
             <div class="campo" id="campoIdea">
               <label for="idea">Zona / Barrio o contanos tu idea <span style="font-weight:500;color:var(--texto-suave)">(opcional)</span></label>
               <textarea id="idea" name="idea" rows="2" maxlength="400" placeholder="Ej.: Terreno en Zona Norte, casa de 200 m² en dos plantas..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primario">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>
-              Enviar consulta por WhatsApp
-            </button>
-            <p class="aviso">Al enviar se abre WhatsApp con tu consulta ya escrita: solo tenés que tocar “Enviar”.</p>
+            <!-- Al enviar, el botón cambia a "Formulario enviado" -->
+            <button type="submit" class="btn btn-primario" id="btnEnviar" aria-live="polite">Enviar consulta</button>
+            <p class="aviso">Proyecto de práctica: el formulario no envía datos a ningún lado.</p>
           </form>
-
-          <!-- Mensaje de éxito -->
-          <div class="exito" role="status" aria-live="polite">
-            <div class="exito-icono"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-            <h3 style="font-size:1.5rem">¡Gracias, <span id="exitoNombre"></span>!</h3>
-            <p style="color:var(--texto-suave);margin:8px 0 24px">Abrimos WhatsApp con tu consulta lista. Tocá “Enviar” en WhatsApp y te respondemos a la brevedad.</p>
-            <!-- Por si el navegador bloqueó la ventana nueva -->
-            <a id="exitoWhatsapp" class="btn btn-primario" href="#" target="_blank" rel="noopener">¿No se abrió? Abrir WhatsApp</a>
-          </div>
         </div>
       </div>
     </section>
@@ -983,7 +968,7 @@
             <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3C11 2.5 10 4.6 10 7v2H7.5v3.5H10V22h4v-9.5h2.8L17.5 9z"/></svg></a>
             <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.7 15.1V8.9L15.5 12z"/></svg></a>
             <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
-            <a href="#" class="link-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+            <a href="#contacto" aria-label="Ir al formulario de contacto"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
           </div>
         </div>
         <div>
@@ -1013,8 +998,8 @@
     </div>
   </footer>
 
-  <!-- Botón flotante de WhatsApp: el número se toma de WHATSAPP_ESTUDIO (sección F del script) -->
-  <a class="whatsapp-flotante link-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <!-- Botón flotante (ícono de WhatsApp): lleva al formulario de contacto -->
+  <a class="whatsapp-flotante" href="#contacto" aria-label="Ir al formulario de contacto">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>
   </a>
 
@@ -1042,11 +1027,21 @@
   window.addEventListener('scroll', alScroll, { passive: true });
   alScroll();
 
-  // Botones que llevan al recorrido 360°: scroll suave explícito
-  // (el salto por ancla no siempre funciona con el iframe de Kuula adentro)
-  document.querySelectorAll('a[href="#tour"]').forEach(a => a.addEventListener('click', (e) => {
+  // Links internos (menú, botones, pie): scroll suave explícito.
+  // El salto por ancla del navegador se frena a mitad de camino
+  // al pasar por el iframe de Kuula, así que lo hacemos con JS.
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', (e) => {
+    const destino = a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href'));
+    if (!destino) return;
     e.preventDefault();
-    document.getElementById('tour').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', a.getAttribute('href'));
+    // Si las imágenes de arriba terminaron de cargar durante el scroll,
+    // la sección se corrió: al terminar, ajustamos la posición final.
+    window.addEventListener('scrollend', () => {
+      const margen = parseFloat(getComputedStyle(destino).scrollMarginTop) || 0;
+      if (Math.abs(destino.getBoundingClientRect().top - margen) > 4) destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, { once: true });
   }));
 
   // Menú móvil
@@ -1338,21 +1333,11 @@
   })();
 
   /* =============================================================
-     F. FORMULARIO DE CONTACTO → WHATSAPP
+     F. FORMULARIO DE CONTACTO
      - Valida nombre y al menos un servicio (la zona/idea es opcional).
-     - Al enviar, abre WhatsApp con un mensaje ya armado dirigido
-       al número del estudio. El cliente solo toca "Enviar".
-     - WHATSAPP_ESTUDIO: número del estudio en formato internacional,
-       sin "+", espacios ni guiones. Para celulares de Argentina:
-       54 + 9 + código de área sin 0 + número sin 15.
-       Ej.: (011) 15 2345-6789  →  '5491123456789'
+     - Proyecto de práctica: no envía datos. Al enviar, el botón
+       cambia a "Formulario enviado".
      ============================================================= */
-  const WHATSAPP_ESTUDIO = '5491100000000'; // ← REEMPLAZAR por el número real del estudio
-
-  // Todos los botones/links de WhatsApp de la página usan el mismo número
-  const saludo = encodeURIComponent('¡Hola! Vi su página y quiero consultar por un proyecto.');
-  document.querySelectorAll('.link-whatsapp').forEach(a => a.href = `https://wa.me/${WHATSAPP_ESTUDIO}?text=${saludo}`);
-
   const form = document.getElementById('formContacto');
   const marcarCampo =(id, valido) => document.getElementById(id).classList.toggle('invalido', !valido);
 
@@ -1366,7 +1351,6 @@
     e.preventDefault();
     const nombre = form.nombre.value.trim();
     const servicios = [...form.querySelectorAll('input[name="servicios"]:checked')].map(c => c.value);
-    const idea = form.idea.value.trim().replace(/\s*\n\s*/g, ' ');   // opcional, en una sola línea
 
     const nombreValido = nombre.split(/\s+/).length >= 2 && nombre.length >= 5;
     marcarCampo('campoNombre', nombreValido);
@@ -1376,30 +1360,11 @@
       return;
     }
 
-    // Mensaje que le llega al estudio por WhatsApp (*texto* = negrita).
-    // El número del cliente llega solo con el chat, por eso no se pide.
-    const mensaje = [
-      '¡Hola! Quiero consultar por un proyecto 🏡',
-      '',
-      `*Nombre:* ${nombre}`,
-      '',
-      '*Servicios que me interesan:*',
-      ...servicios.map(s => `• ${s}`),
-      ...(idea ? ['', `*Zona / idea:* ${idea}`] : []),
-      '',
-      'Enviado desde la web.'
-    ].join('\n');
-    const urlWhatsapp = `https://wa.me/${WHATSAPP_ESTUDIO}?text=${encodeURIComponent(mensaje)}`;
-
-    // Se abre en el mismo evento del clic para que el navegador no lo bloquee
-    const ventana = window.open(urlWhatsapp, '_blank');
-    if (ventana) ventana.opener = null;                                          // seguridad
-    else if (/Android|iPhone|iPad/i.test(navigator.userAgent)) location.href = urlWhatsapp; // ventana bloqueada en celular
-
-    // Mensaje de éxito + botón de respaldo por si no se abrió
-    document.getElementById('exitoWhatsapp').href = urlWhatsapp;
-    document.getElementById('exitoNombre').textContent = nombre.split(' ')[0];
-    document.getElementById('formWrap').classList.add('enviado');
+    // Confirmación en el mismo botón
+    const boton = document.getElementById('btnEnviar');
+    boton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Formulario enviado';
+    boton.classList.add('enviado');
+    boton.disabled = true;
   });
   </script>
 </body>
